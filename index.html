@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang= "p1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEBAC NATANA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f50202;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: #130000;
+    border-bottom: 2px solid red;
+}
+
+header hi {
+    color: red;
+    font-size: 35px;
+    text-shadow: 0 0 20px red;
+}
+
+header p {
+    color: #aaa;
+    margin-top: 8px;
+
+}
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #ff2222;
+    margin-bottom: 20px;
+}
+
+.glowny {
+    font-size: 55px;
+    font-weight: bold;
+    color: red;
+    text-shadow: 0 0 15px red, 00 35px darkred;
+    margin: 40px 0;
+    animation: puls 1.5s infinite;
+}
+
+@keyframes puls {
+    0%, 100%  transform: scale(1); }
+    50%  { transform: scale(1) }
+}
+
+.panel {
+    background: #151515;
+    border: 1px solid #550000;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 0 20px #300000;
+}
+
+button {
+      background: #b00000;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: red;
+    box-shadow: 0 0 20px red;
+    transform: scale(1.05);
+}
+
+.statystyka {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.stat {
+    background: #202020;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 180px;
+}
+
+.stat h3 {
+    color: red;
+    font-size: 30px;
+}
+
+#komunikat {
+    color: #ff4444;
+    font-size: 20px;
+    margin-top: 20px;
+    min-height: 30px;
+}
+
+.terminal {
+    background: black;
+    color: #00ff55;
+    text-align: left;
+    padding: 20px;
+    border: 1px solid #00aa33;
+    font-family: monospace;
+    border-radius: 10px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    border-top: 1px solid #333;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JEBAC NATANA</h1>
+    <p>Oficjalny portal anty-Natanowy</p>
+</header>
+
+<div class="container">
+
+    <div class="glowny">
+        JEBAC NATANA
+    </div>
+
+    <h2>WITAJ W CENTRUM ANTY-NATAN</h2>
+
+    <p>
+        Znajdujesz się w najbardziej niepotrzebnym,
+        ale jednocześnie najważniejszym portalu w internecie.
+    </p>
+
+    <div class="panel">
+        <h2>STATUS SYSTEMU</h2>
+
+        <div class="statystyka">
+            <div class="stat">
+                <h3 id="status">AKTYWNY</h3>
+                <p>System</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="licznik">0</h3>
+                <p>Kliknięcia przycisku</p>
+            </div>
+
+            <div class="stat">
+                <h3>100%</h3>
+                <p>Poziom absurdu</p>
+            </div>
+        </div>
+
+        <button onclick="atak()">URUCHOM ANTY-NATAN</button>
+
+        <button onclick="resetuj()">RESET SYSTEMU</button>
+
+        <div id="komunikat">
+            System oczekuje na polecenie...
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>GENERATOR KOMUNIKATÓW</h2>
+
+        <p>Kliknij i wygeneruj losowy komunikat.</p>
+
+        <button onclick="generator()">GENERUJ</button>
+
+        <div id="generatorWynik" style="margin-top:20px;color:red;font-size:20px;">
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>TAJNY TERMINAL ADMINISTRATORA</h2>
+
+        <div class="terminal" id="terminal">
+            > SYSTEM ANTY-NATAN v6.9<br>
+            > ADMIN: NIKO<br>
+            > STATUS: ONLINE<br>
+            > OCZEKIWANIE NA POLECENIE...
+        </div>
+
+        <button onclick="terminal()">URUCHOM DIAGNOSTYKE</button>
+    </div>
+
+    <div class="panel">
+        <h2>REGULAMIN PORTALU</h2>
+
+        <p>1. Niko jest administratorem.</p>
+        <p>2. Natan nie ma uprawnień administratora.</p>
+        <p>3. Matematyka jest ważna.</p>
+        <p>4. Nie traktować strony zbyt poważnie.</p>
+        <p>5. JEBAC NATANA.</p>
+    </div>
+
+</div>
+
+<footer>
+    SYSTEM ANTY-NATAN © 2026<br>
+    CREATED BY NIKO
+</footer>
+
+<script>
+
+let klikniecia = 0;
+
+function atak() {
+    klikniecia++;
+
+    document.getElementById("licznik").innerText = klikniecia;
+
+    let komunikaty = [
+        "NATAN.EXE NIE ODPOWIADA XD",
+        "SYSTEM ANTY-NATAN DZIALA!",
+        "NIKO MA KONTROLE NAD SYSTEMEM",
+        "WYKRYTO NADMIAR NATANIZMU",
+        "OPERACJA ZAKONCZONA POWODZENIEM",
+        "POZIOM ABSURDU PRZEKROCZYL NORME"
+    ];
+
+    let losowy = Math.floor(Math.random() * komunikaty.length);
+
+    document.getElementById("komunikat").innerText =
+        komunikaty[losowy];
+}
+
+function resetuj() {
+    klikniecia = 0;
+
+    document.getElementById("licznik").innerText = 0;
+    document.getElementById("komunikat").innerText =
+        "SYSTEM ZOSTAL ZRESETOWANY";
+}
+
+function generator() {
+    let teksty = [
+        "NATAN NIE ZNA HASLA DO WIFI",
+        "NIKO JEST ADMINEM",
+        "BLAD 404: BRAK SENSU",
+        "NATAN ZAPOMNIAL PO CO TU PRZYSZEDL",
+        "SYSTEM POTRZEBUJE KAWY",
+        "JEBAC NATANA XD"
+    ];
+
+    let wynik = teksty[
+        Math.floor(Math.random() * teksty.length)
+    ];
+
+    document.getElementById("generatorWynik").innerText = wynik;
+}
+
+function terminal() {
+    let terminal = document.getElementById("terminal");
+
+    let linie = [
+        "> ROZPOCZYNANIE DIAGNOSTYKI...",
+        "> SPRAWDZANIE SYSTEMU...",
+        "> ADMIN: NIKO",
+        "> NATAN: BRAK UPRAWNIEN",
+        "> POZIOM ABSURDU: 9999%",
+        "> WSZYSTKIE TESTY ZAKONCZONE",
+        "> JEBAC NATANA!",
+        "> SYSTEM DZIALA POPRAWNIE."
+    ];
+
+    terminal.innerHTML = "";
+
+    let i = 0;
+
+    function dodajLinie() {
+        if (i < linie.length) {
+            terminal.innerHTML += linie[i] + "<br>";
+            i++;
+            setTimeout(dodajLinie, 500);
+        }
+    }
+
+    dodajLinie();
+}
+
+</script>
+
+</body>
+</html>
